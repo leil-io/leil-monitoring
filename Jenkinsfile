@@ -69,7 +69,7 @@ pipeline {
     stage('Integration tests (Compose cluster)') {
       steps {
         script {
-          env.SAUNAFS_VERSION = sh(
+          env.LEILFS_VERSION = sh(
             script: '''
               . "$VENV/bin/activate"
               python utils/get_latest_leil_version.py
@@ -77,7 +77,7 @@ pipeline {
             returnStdout: true,
           ).trim()
 
-          if (!env.SAUNAFS_VERSION) {
+          if (!env.LEILFS_VERSION) {
             error('Failed to resolve LeilFS version from debian-package tags')
           }
         }
@@ -85,7 +85,7 @@ pipeline {
           . "$VENV/bin/activate"
           mkdir -p reports
 
-          echo "Using LeilFS version: $SAUNAFS_VERSION"
+          echo "Using LeilFS version: $LEILFS_VERSION"
 
           if docker compose version >/dev/null 2>&1; then
             COMPOSE="docker compose"
